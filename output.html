@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAITEEN - Shop All Products</title>
+
+<style>
+body{
+  font-family: Arial;
+  margin:0;
+}
+
+.announcement{
+  background:black;
+  color:white;
+  text-align:center;
+  padding:8px;
+  font-size:14px;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  border-bottom:1px solid #ddd;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+}
+
+.nav-links a{
+  margin-left:20px;
+  text-decoration:none;
+  color:black;
+}
+
+.title{
+  text-align:center;
+  margin:40px 0 20px;
+  font-size:28px;
+  font-weight:bold;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:0 40px 40px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ddd;
+}
+
+.card img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  background:#eee;
+}
+
+.overlay{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:rgba(0,0,0,0.7);
+  color:white;
+  padding:15px;
+}
+
+.badge{
+  background:white;
+  color:black;
+  font-size:12px;
+  padding:3px 8px;
+  display:inline-block;
+  margin-bottom:5px;
+}
+
+.price{
+  font-weight:bold;
+}
+
+.old{
+  text-decoration:line-through;
+  font-size:13px;
+  margin-left:8px;
+}
+
+button{
+  margin-top:8px;
+  width:100%;
+  padding:6px;
+  background:white;
+  color:black;
+  border:none;
+  cursor:pointer;
+}
+
+.footer{
+  background:#f2f2f2;
+  padding:30px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+Welcome to LAITEEN – Free shipping on orders over Rs. 999!
+</div>
+
+<div class="navbar">
+  <div class="logo">LAITEEN</div>
+  <div class="nav-links">
+    <a href="#">Shop</a>
+    <a href="#">Collections</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+</div>
+
+<div class="title">SHOP ALL PRODUCTS</div>
+
+<div class="products" id="productList"></div>
+
+<div class="footer">
+© 2025 LAITEEN. All rights reserved.
+</div>
+
+<script>
+
+const products = [
+  {
+    name:"Coffee Culture",
+    price:699,
+    old:899,
+    tag:"Bestseller",
+    image:"mug.png"
+  },
+  {
+    name:"Elegant Essentials",
+    price:299,
+    tag:"Limited Stock",
+    image:"wallet.png"
+  },
+  {
+    name:"Warm Scarves",
+    price:399,
+    tag:"Customizable",
+    image:"scarf.png"
+  },
+  {
+    name:"Timeless Ticking",
+    price:899,
+    old:1199,
+    tag:"Bestseller",
+    image:"clock.png"
+  }
+];
+
+const productList = document.getElementById("productList");
+
+products.forEach(product=>{
+  const card = document.createElement("div");
+  card.className="card";
+
+  card.innerHTML = `
+    <img src="${product.image}">
+    <div class="overlay">
+      <div class="badge">${product.tag}</div>
+      <h4>${product.name}</h4>
+      <div>
+        <span class="price">₹${product.price}</span>
+        ${product.old ? `<span class="old">₹${product.old}</span>` : ""}
+      </div>
+      <button>Add to Cart</button>
+    </div>
+  `;
+
+  productList.appendChild(card);
+});
+
+</script>
+
+</body>
+</html>
